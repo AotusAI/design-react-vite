@@ -1,0 +1,129 @@
+{
+  "id": "react-vite",
+  "name": "React (Vite)",
+  "version": "1.0.0",
+  "tier": 1,
+  "description": "React single-page apps on Vite.",
+  "detect": {
+    "files": [
+      "vite.config.{js,ts,mjs,mts,cjs}"
+    ],
+    "deps": [
+      "react",
+      "react-dom",
+      "vite"
+    ],
+    "weights": {
+      "file": 0.2,
+      "dep": 0.3
+    },
+    "threshold": 0.6,
+    "excludeFiles": [
+      "next.config.{js,mjs,ts,cjs}",
+      "astro.config.{js,mjs,ts}",
+      "svelte.config.{js,mjs,ts}",
+      "react-router.config.{ts,js}"
+    ]
+  },
+  "devServer": {
+    "command": "npm run dev",
+    "url": "http://localhost:5173",
+    "alternatives": [
+      {
+        "when": "pnpm-lock.yaml",
+        "command": "pnpm run dev"
+      },
+      {
+        "when": "yarn.lock",
+        "command": "yarn dev"
+      },
+      {
+        "when": "bun.lock{,b}",
+        "command": "bun run dev"
+      }
+    ]
+  },
+  "mapping": [
+    {
+      "kind": "build-plugin",
+      "plugin": "aotus-source-vite",
+      "attribute": "data-aotus-src"
+    },
+    {
+      "kind": "devtools",
+      "hook": "react-owner"
+    },
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "src/components/**/*.{tsx,jsx}",
+      "src/ui/**/*.{tsx,jsx}"
+    ],
+    "exclude": [
+      "**/*.test.*",
+      "**/*.stories.*"
+    ],
+    "kind": "react-component"
+  },
+  "styling": [
+    {
+      "glob": "*.module.{css,scss}",
+      "kind": "css-modules"
+    },
+    {
+      "glob": "*.{tsx,jsx}",
+      "kind": "tailwind"
+    }
+  ],
+  "tokenSinks": [
+    {
+      "kind": "css-vars",
+      "path": "src/index.css"
+    }
+  ],
+  "helpers": [
+    {
+      "id": "react-vite",
+      "description": "Vite plugin (dev server only) running the aotus-source Babel transform on .jsx/.tsx files.",
+      "files": [
+        "aotus-source-vite.mjs",
+        "aotus-source-babel.cjs"
+      ],
+      "install": "vite-plugin",
+      "devGuard": "Vite apply: \"serve\" (never in vite build)"
+    },
+    {
+      "id": "react-babel",
+      "description": "Babel plugin that adds data-aotus-src=\"file:line:col\" to JSX host elements in dev builds (projects with a babel.config).",
+      "files": [
+        "aotus-source-babel.cjs"
+      ],
+      "install": "babel-plugin",
+      "devGuard": "NODE_ENV is \"development\""
+    }
+  ],
+  "stripCheck": {
+    "build": [
+      "npm run build"
+    ],
+    "outputGlobs": [
+      "dist/**/*.{js,html}"
+    ]
+  },
+  "promote": {
+    "routeFile": "src/pages/{name}.tsx",
+    "indexFile": "src/pages/Home.tsx",
+    "componentFile": "src/components/{name}.tsx",
+    "assetDir": "public/assets/",
+    "assetUrl": "/assets/",
+    "fontDir": "public/fonts/",
+    "fontInstall": "font-face",
+    "fontCss": "src/fonts.css",
+    "motion": "css",
+    "rules": "Write a function component. If the app uses react-router, add the route where the other routes are declared; otherwise tell the user where to mount the page. Reuse components from components.json."
+  },
+  "editRulesFile": "skills/react-vite-design/SKILL.md"
+}

@@ -1,0 +1,18 @@
+{
+  "adapter": "react-vite",
+  "pages": [
+    {
+      "html": "rendered/index.html",
+      "clicks": [
+        {
+          "id": "title",
+          "expect": "src/pages/Home.tsx:2"
+        },
+        {
+          "id": "card-text",
+          "expect": "src/components/Card.tsx:2"
+        }
+      ]
+    }
+  ]
+}
