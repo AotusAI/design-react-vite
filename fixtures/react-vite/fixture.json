@@ -14,5 +14,18 @@
         }
       ]
     }
-  ]
+  ],
+  "project": {
+    "package.json": "{\n  \"name\": \"fixture\",\n  \"private\": true,\n  \"dependencies\": {\n    \"react\": \"19.2.0\",\n    \"react-dom\": \"19.2.0\"\n  },\n  \"devDependencies\": {\n    \"vite\": \"7.1.0\"\n  }\n}\n",
+    "src/components/Card.tsx": "export function Card() {\n  return <section><p>Pricing that scales</p></section>;\n}\n",
+    "src/pages/Home.tsx": "export function Home() {\n  return <main><h1>Ship faster</h1><Card /></main>;\n}\n",
+    "vite.config.ts": "import react from '@vitejs/plugin-react';\nexport default { plugins: [react()] };\n"
+  },
+  "production": {
+    "dist/assets/index.js": "console.log(\"app\");\n",
+    "dist/index.html": "<!doctype html><div id=\"root\"></div><script src=\"/assets/index.js\"></script>\n"
+  },
+  "rendered": {
+    "index.html": "<main data-aotus-src=\"src/pages/Home.tsx:2:10\"><h1 id=\"title\" data-aotus-src=\"src/pages/Home.tsx:2:16\">Ship faster</h1><section data-aotus-src=\"src/components/Card.tsx:2:10\"><p id=\"card-text\">Pricing that scales</p></section></main>\n"
+  }
 }
